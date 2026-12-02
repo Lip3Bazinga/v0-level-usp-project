@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Opera os ambientes do LevelUSP no notebook (Docker Desktop + Cloudflare Quick Tunnel).
 
