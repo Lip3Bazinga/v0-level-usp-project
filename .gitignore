@@ -31,6 +31,8 @@ apps/api/data/
 # Relatórios do teste de carga (pnpm load:turma)
 load-results/
 infra/env/*.env
+# Backups do banco feitos no notebook (contêm dados e hashes de senha)
+infra/compose/backups/
 !infra/env/*.env.example
 playwright-report/
 test-results/
