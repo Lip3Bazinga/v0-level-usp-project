@@ -71,6 +71,12 @@ export const ACCEPTED_ADVISORIES: readonly AcceptedAdvisory[] = [
     reason: "só no ESLint (ferramenta de lint, nunca em produção), com padrões de glob escritos por nós",
     until: "2027-03-01",
   },
+  {
+    id: "GHSA-c859-jr93-m5j4",
+    module: "minimatch",
+    reason: "só em ferramentas de desenvolvimento (eslint, @nestjs/cli, @swc/cli), com padrões de glob escritos por nós; sem correção nas linhas 9.x e 10.x",
+    until: "2027-03-01",
+  },
 ]
 
 /** Advisory resumido do `pnpm audit --json`. */
