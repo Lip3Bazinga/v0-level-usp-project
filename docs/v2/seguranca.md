@@ -211,6 +211,9 @@ Consultas ao banco de advisories do npm (o mesmo do `npm audit`/`pnpm audit`) em
 | postcss@8.4.31 (dentro do Next 16.2) | GHSA-qx2v, GHSA-6g55, GHSA-fxqj, GHSA-r28c | Só no build; resolvido com o Next 16.4.5 (postcss 8.5.23) | `pnpm audit` |
 | sharp@0.34.5 (Next 16.2) → 0.35.5 | GHSA-f88m-g3jw-g9cj, GHSA-rgj7-g3m4-5g8c, GHSA-wq5f-xc86-pv6w (libvips/libheif/librsvg) | Sim em 16.2.0 (otimizador de imagens) | Next 16.4.5 |
 | minimatch@3.1.5/10.2.6 | GHSA-g3hv-75wg-m249 | Não em produção (só no ESLint) | aceito até 2027-03-01 em `packages/security/src/supply-chain.ts` |
+| minimatch@9.0.9/10.2.6 | GHSA-c859-jr93-m5j4 (publicado em 01/12/2026; só há correção na 11.0.8, nenhuma nas linhas 9.x e 10.x) | Não em produção (só em eslint, @nestjs/cli e @swc/cli; fora das imagens) | aceito até 2027-03-01 em `packages/security/src/supply-chain.ts` |
+| cross-spawn@7.0.6 → **7.1.0** | GHSA-ghv9-86vm-4v8m (crítico, publicado em 01/12/2026) | Só em ferramentas de desenvolvimento (eslint, execa) | override por faixa no `pnpm-workspace.yaml` |
+| ws@8.22.1 → **8.23.0** | GHSA-37g9-w4hg-h9qr (alto, publicado em 01/12/2026) | Sim no runner (dependência do `pyodide`) | override por faixa no `pnpm-workspace.yaml` |
 
 A verificação de cadeia de suprimentos (136 dependências diretas, 1451 pacotes no
 lockfile) não encontrou pacote inexistente, hash divergente do registry, dependência
