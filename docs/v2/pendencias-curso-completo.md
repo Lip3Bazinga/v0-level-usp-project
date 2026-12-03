@@ -468,7 +468,9 @@ Registro de 03/12/2026. Nenhuma senha aqui: ficam só em `%USERPROFILE%\Document
 - **Imagens:** GHCR `:homolog` de `2f92194` (merge do PR #20); `/api/health/ready` com `db` e `runner` ok.
 - **Contas (criadas por cadastro e promovidas pela rota de admin, com auditoria):** `fernando.admin@levelusp.dev` (admin),
   `fernando.professor@levelusp.dev` (professor), `fernando.aluno@levelusp.dev` (aluno). As 4 contas antigas foram apagadas
-  pela rota de admin. O progresso do `fernando.aluno` foi zerado em 03/12 (`user.reset_progress`).
+  pela rota de admin. Em 03/12 o progresso do `fernando.aluno` foi zerado (`user.reset_progress`), mas sobraram 12 linhas em
+  `lesson_step_progress`; a conta foi então apagada (`user.delete`) e cadastrada de novo, com senha nova. Conferido no banco:
+  0 linhas em `lesson_step_progress`, `submissions` e `lesson_progress`, XP 0, nível 1.
 - **Conteúdo:** 7 cursos / 253 lições importados por `POST /admin/content/import`. O curso **Python Completo** foi despublicado
   (`PATCH /courses/:id/publish`).
 - **Executar por nível:** `run_button_min_level` N1 = 3 e N4 = 1 (os demais seguem a constante 10).
@@ -480,9 +482,11 @@ Pendente:
 
 1. **Código — despublicação sem auditoria:** `PATCH /courses/:id/publish` não grava registro em `AuditService` (a troca do nível do
    Executar grava `course.run_button_min_level`). Incluir `course.publish`/`course.unpublish`.
-2. **Código — zerar progresso incompleto:** `AdminRepository.resetProgress` apaga `lesson_progress`, `submissions` e `user_badges`,
+2. **Código — zerar progresso incompleto:** `AdminRepository.resetProgress` (`apps/api/src/modules/admin/admin.repository.ts`) apaga `lesson_progress`, `submissions` e `user_badges`,
    mas deixa `lesson_step_progress` (12 linhas no `fernando.aluno`), `course_completions`, tentativas de prova, dicas reveladas e
-   notificações. Os passos continuam marcados como feitos.
+   notificações. Os passos continuam marcados como feitos, e o aluno não recomeça do zero. Corrigir apagando
+   `lesson_step_progress` (e as demais tabelas de progresso) na mesma transação, com teste e2e.
+   O cadastro (`/auth/sign-up`) também não gera registro de auditoria; só a exclusão gera.
 3. **Código — lições importadas:** só o autor (quem importou) ou um admin edita; o professor não altera as lições da trilha.
 4. **Endereço fixo:** trocar o Quick Tunnel por túnel nomeado (`tunnel run --token ${CLOUDFLARE_TUNNEL_TOKEN}`), com
    `PUBLIC_BASE_URL` e `APP_ORIGIN` no domínio; preparado, não aplicado.
