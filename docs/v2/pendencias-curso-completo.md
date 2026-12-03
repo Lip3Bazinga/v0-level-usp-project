@@ -463,7 +463,7 @@ Um nível por sessão: escrever o `PLANO.md` do nível a partir dos roteiros, es
 
 Registro de 03/12/2026. Nenhuma senha aqui: ficam só em `%USERPROFILE%\Documents\levelusp-acessos-pub.txt`, no notebook.
 
-- **Endereço atual (Quick Tunnel):** `https://lifetime-father-nights-observed.trycloudflare.com`. Muda se o serviço `tunnel`
+- **Endereço atual:** rodar `levelusp.ps1 status -Env homolog` no notebook (não registrar no repositório, que é público). Muda se o serviço `tunnel`
   for recriado; aí é preciso atualizar `APP_ORIGIN` no `homolog.env` e recriar `api` e `web`.
 - **Imagens:** GHCR `:homolog` de `2f92194` (merge do PR #20); `/api/health/ready` com `db` e `runner` ok.
 - **Contas (criadas por cadastro e promovidas pela rota de admin, com auditoria):** `fernando.admin@levelusp.dev` (admin),
