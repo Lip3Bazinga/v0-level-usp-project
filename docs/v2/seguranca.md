@@ -213,7 +213,9 @@ Consultas ao banco de advisories do npm (o mesmo do `npm audit`/`pnpm audit`) em
 | minimatch@3.1.5/10.2.6 | GHSA-g3hv-75wg-m249 | Não em produção (só no ESLint) | aceito até 2027-03-01 em `packages/security/src/supply-chain.ts` |
 | minimatch@9.0.9/10.2.6 | GHSA-c859-jr93-m5j4 (publicado em 01/12/2026; só há correção na 11.0.8, nenhuma nas linhas 9.x e 10.x) | Não em produção (só em eslint, @nestjs/cli e @swc/cli; fora das imagens) | aceito até 2027-03-01 em `packages/security/src/supply-chain.ts` |
 | cross-spawn@7.0.6 → **7.1.0** | GHSA-ghv9-86vm-4v8m (crítico, publicado em 01/12/2026) | Só em ferramentas de desenvolvimento (eslint, execa) | override por faixa no `pnpm-workspace.yaml` |
+| cross-spawn@7.1.0 → **7.1.2** | GHSA-w3gc-668g-rf8f (alto, publicado em 04/12/2026; injeção de comando no Windows) | Só em ferramentas de desenvolvimento (eslint, execa) | faixa do override ampliada para `<7.1.2` no `pnpm-workspace.yaml` |
 | ws@8.22.1 → **8.23.0** | GHSA-37g9-w4hg-h9qr (alto, publicado em 01/12/2026) | Sim no runner (dependência do `pyodide`) | override por faixa no `pnpm-workspace.yaml` |
+| dompurify@3.4.17 → **3.5.1** | GHSA-qm7q-q8h9-jg8q (moderado, publicado em 03/12/2026) | Sim na web (`lib/sanitize.ts` e mermaid), mas sem `SAFE_FOR_TEMPLATES` | faixa `^3.4.18` no `apps/web/package.json` |
 
 A verificação de cadeia de suprimentos (136 dependências diretas, 1451 pacotes no
 lockfile) não encontrou pacote inexistente, hash divergente do registry, dependência
