@@ -14,5 +14,5 @@ export const TEAM_AFFILIATION_FULL_NAME =
 
 export const TEAM_MEMBERS = [
   { name: "Filipe Pio Magalhães", role: "Autor", affiliation: TEAM_AFFILIATION, initials: "FM" },
-  { name: "Prof. Evandro Ruiz", role: "Orientador", affiliation: TEAM_AFFILIATION, initials: "ER" },
+  { name: "Prof. Fernando Fagundes Ferreira", role: "Orientador", affiliation: TEAM_AFFILIATION, initials: "FF" },
 ] as const satisfies readonly TeamMember[]
